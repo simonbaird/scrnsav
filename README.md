@@ -95,16 +95,8 @@ systemctl --user enable --now scrnsav.service
 ## Writing new effects
 
 Effects live in `shaders/` as WGSL and are compiled into the binary, so you can
-select them by bare name with `--shader NAME` (see `scrnsav list`). Four are
-bundled:
-
-- `lines` — the default: a retro vector line strung between two bouncing points,
-  trailing a colour-cycling ribbon.
-- `plasma` — classic plasma; run it with `--shader plasma`.
-- `balls` — retro bouncing balls with a phosphor afterimage trail; run it with
-  `--shader balls`.
-- `starfield` — stars streaming out of a vanishing point, each with a short
-  phosphor streak; run it with `--shader starfield`.
+select them by bare name with `--shader NAME` (see `scrnsav list`). Several
+shaders are bundled.
 
 The fragment shader gets a uniform:
 
@@ -128,10 +120,7 @@ Run `make test` (or `cargo test`) to validate every shader in `shaders/` — it
 parses and validates them with naga (the same compiler wgpu uses), catching
 errors without launching the GUI.
 
-## Shaders
-
-The built-in shaders are `lines` (the default), `balls`, `plasma`, `starfield`,
-`foglight`, and `flame`:
+## Built-in shaders
 
 ### lines
 
