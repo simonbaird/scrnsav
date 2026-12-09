@@ -138,6 +138,10 @@ ci: fmt-check build test clippy ci-shots
 clippy:
 	$(CARGO) clippy --all-targets $(CLIPPY_FLAGS)
 
+fun-install:
+	-$(MAKE) uninstall
+	$(MAKE) install SHADER=random IDLE=180
+
 ## install: build + install and enable the service (IDLE=<secs>, SHADER=<name|path|random>)
 .PHONY: install
 install: build
