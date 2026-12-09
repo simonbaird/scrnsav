@@ -41,6 +41,8 @@ const BUNDLED: &[(&str, &str)] = &[
     ("balls", include_str!("../shaders/balls.wgsl")),
     ("plasma", include_str!("../shaders/plasma.wgsl")),
     ("starfield", include_str!("../shaders/starfield.wgsl")),
+    ("foglight", include_str!("../shaders/foglight.wgsl")),
+    ("flame", include_str!("../shaders/flame.wgsl")),
 ];
 
 /// Names of the bundled effects, in order (first is the default).
@@ -720,6 +722,25 @@ mod tests {
     fn uniforms_match_wgsl_layout() {
         // Must stay 16 bytes to match `struct Uniforms` in the WGSL shaders.
         assert_eq!(std::mem::size_of::<Uniforms>(), 16);
+    }
+
+    #[test]
+    fn all_shaders_are_bundled() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("shaders");
+        let mut names = Vec::new();
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_some_and(|ext| ext == "wgsl") {
+                let name = path.file_stem().unwrap().to_str().unwrap().to_string();
+                let source = std::fs::read_to_string(&path).unwrap();
+                assert_eq!(super::resolve_shader(Some(&name)).unwrap(), source);
+                names.push(name);
+            }
+        }
+        names.sort();
+        let mut bundled: Vec<_> = super::bundled_names().collect();
+        bundled.sort();
+        assert_eq!(bundled, names);
     }
 
     #[test]
