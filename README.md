@@ -149,4 +149,8 @@ The four built in shaders are `lines` (the default), `balls`, `plasma`, and
 
 <img src="docs/shots/starfield1.png" width="290" height="163" hspace="10" alt="starfield effect">
 
+### foglight
+
+<img src="docs/shots/foglight1.png" width="290" height="163" hspace="10" alt="foglight effect"><img src="docs/shots/foglight2.png" width="290" height="163" hspace="20" alt="foglight effect">
+
 Regenerate these with `make shots` (renders each shader to `docs/shots/`).
