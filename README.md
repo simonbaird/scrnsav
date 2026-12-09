@@ -130,31 +130,29 @@ errors without launching the GUI.
 
 ## Shaders
 
-The four built in shaders are `lines` (the default), `balls`, `plasma`, and
-`starfield`:
+The built-in shaders are `lines` (the default), `balls`, `plasma`, `starfield`,
+`foglight`, and `flame`:
 
 ### lines
 
-<img src="docs/shots/lines1.png" width="290" height="163" hspace="10" alt="lines effect"><img src="docs/shots/lines2.png" width="290" height="163" hspace="20" alt="lines effect">
+![lines effect](docs/gifs/lines.gif)
 
 ### balls
 
-<img src="docs/shots/balls1.png" width="290" height="163" hspace="10" alt="balls effect"><img src="docs/shots/balls2.png" width="290" height="163" hspace="20" alt="balls effect">
+![balls effect](docs/gifs/balls.gif)
 
 ### plasma
 
-<img src="docs/shots/plasma1.png" width="290" height="163" hspace="10" alt="plasma effect">
+![plasma effect](docs/gifs/plasma.gif)
 
 ### starfield
 
-<img src="docs/shots/starfield1.png" width="290" height="163" hspace="10" alt="starfield effect">
+![starfield effect](docs/gifs/starfield.gif)
 
 ### foglight
 
-<img src="docs/shots/foglight1.png" width="290" height="163" hspace="10" alt="foglight effect"><img src="docs/shots/foglight2.png" width="290" height="163" hspace="20" alt="foglight effect">
+![foglight effect](docs/gifs/foglight.gif)
 
 ### flame
 
-<img src="docs/shots/flame1.png" width="290" height="163" hspace="10" alt="flame effect"><img src="docs/shots/flame2.png" width="290" height="163" hspace="20" alt="flame effect">
-
-Regenerate these with `make shots` (renders each shader to `docs/shots/`).
+![flame effect](docs/gifs/flame.gif)

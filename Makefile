@@ -19,6 +19,12 @@ SHOT_SIZE ?= 960x540
 # Extra flags for the shot targets, e.g. make shots SHOT_ARGS="--seed 2.0"
 SHOT_ARGS ?=
 
+# Animated README previews (requires ffmpeg).
+GIF_SIZE    ?= 320x180
+GIF_FPS     ?= 15
+GIF_SECONDS ?= 4
+GIF_SEED    ?= 2
+
 # Where the systemd user unit gets installed.
 UNIT_DIR  = $(HOME)/.config/systemd/user
 UNIT      = scrnsav.service
@@ -56,6 +62,31 @@ shots: build
 	    $(RELEASE) shot --shader $$s --size $(SHOT_SIZE) \
 	      --out docs/shots/$$(basename $$s .wgsl)$$i.png $(SHOT_ARGS); \
 	  done; \
+	done
+
+## gifs: render a looping GIF of each shader to docs/gifs/ (requires ffmpeg)
+.PHONY: gifs
+gifs: build
+	@command -v ffmpeg >/dev/null || { echo "make gifs requires ffmpeg" >&2; exit 1; }
+	@set -eu; \
+	tmp=$$(mktemp -d); \
+	trap 'rm -rf "$$tmp"' EXIT; \
+	mkdir -p docs/gifs; \
+	for s in shaders/*.wgsl; do \
+	  name=$$(basename "$$s" .wgsl); \
+	  echo "Rendering $$name ($(GIF_SIZE), $(GIF_SECONDS)s at $(GIF_FPS) fps)"; \
+	  i=0; \
+	  while [ $$i -lt $$(( $(GIF_FPS) * $(GIF_SECONDS) )) ]; do \
+	    frame=$$(printf '%03d' $$i); \
+	    time=$$(awk -v i=$$i -v fps=$(GIF_FPS) 'BEGIN { printf "%.6f", 10 + i / fps }'); \
+	    $(RELEASE) shot --shader "$$s" --size $(GIF_SIZE) --time "$$time" \
+	      --seed $(GIF_SEED) --out "$$tmp/frame$$frame.png"; \
+	    i=$$((i + 1)); \
+	  done; \
+	  ffmpeg -hide_banner -loglevel warning -y \
+	    -framerate $(GIF_FPS) -i "$$tmp/frame%03d.png" \
+	    -filter_complex '[0:v]split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a' \
+	    -loop 0 "docs/gifs/$$name.gif"; \
 	done
 
 ## ci-shots: render every shader to a throwaway dir (GPU smoke test, no tracked files touched)
